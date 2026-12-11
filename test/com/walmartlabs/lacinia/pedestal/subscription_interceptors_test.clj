@@ -16,8 +16,9 @@
   (:require
     [clojure.test :refer [deftest is use-fixtures]]
     [com.walmartlabs.lacinia.pedestal :refer [inject]]
+    [com.walmartlabs.lacinia.legacy-test-utils :refer [test-server-fixture]]
     [com.walmartlabs.lacinia.test-utils
-     :refer [test-server-fixture subscriptions-fixture send-data send-init expect-message]]
+     :refer [subscriptions-fixture send-data send-init expect-message]]
     [io.pedestal.interceptor :refer [interceptor]]
     [com.walmartlabs.lacinia.pedestal.subscriptions :as s]))
 

@@ -15,8 +15,9 @@
 (ns com.walmartlabs.lacinia.indirect-schema-test
   (:require
     [clojure.test :refer [deftest is use-fixtures]]
+    [com.walmartlabs.lacinia.legacy-test-utils :refer [test-server-fixture]]
     [com.walmartlabs.lacinia.test-utils
-     :refer [test-server-fixture subscriptions-fixture
+     :refer [subscriptions-fixture
              send-json-request
              send-init send-data
              expect-message *ping-subscribes *ping-cleanups

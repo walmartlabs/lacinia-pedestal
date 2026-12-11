@@ -16,6 +16,10 @@ subscription support built on `io.pedestal.service.websocket`, the connector-nat
 WebSocket abstraction. It replaces `com.walmartlabs.lacinia.pedestal.subscriptions`
 for use with `pedestal3`.
 
+`pedestal3` and `subscriptions2` also work with Pedestal 1.0. Pedestal 1.0 removes
+`io.pedestal.http` and non-routed WebSockets, so `pedestal`, `pedestal2`, and
+`subscriptions` still require Pedestal 0.8.
+
 [Closed Issues](https://github.com/walmartlabs/lacinia-pedestal/milestone/22?closed=1)
 
 ## 1.3.1 -- 17 Nov 2024

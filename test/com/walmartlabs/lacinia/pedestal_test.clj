@@ -18,8 +18,8 @@
     [com.walmartlabs.lacinia.pedestal :refer [inject]]
     [clj-http.client :as client]
     [clojure.string :as str]
-    [com.walmartlabs.lacinia.test-utils :refer [test-server-fixture
-                                                send-request
+    [com.walmartlabs.lacinia.legacy-test-utils :refer [test-server-fixture]]
+    [com.walmartlabs.lacinia.test-utils :refer [send-request
                                                 send-json-request
                                                 send-json-string-request]]
     [clojure.spec.test.alpha :as stest])

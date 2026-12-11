@@ -55,8 +55,8 @@ are expected to construct the connector map directly using the building blocks p
 
 ### Pedestal Legacy API (pedestal2)
 
-For applications using the legacy `io.pedestal.http` API, use
-`com.walmartlabs.lacinia.pedestal2/default-service`:
+For applications using the legacy `io.pedestal.http` API (Pedestal 0.8 only: Pedestal 1.0
+removes `io.pedestal.http`), use `com.walmartlabs.lacinia.pedestal2/default-service`:
 
 ```clojure
 (ns graphql-demo.server

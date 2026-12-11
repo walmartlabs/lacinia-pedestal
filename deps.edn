@@ -35,6 +35,17 @@
    :jvm-opts    ["-Xmx500m"]
    :exec-fn     cognitect.test-runner.api/test}
 
+  ;; clj -X:test:pedestal-1.0
+  ;; Pedestal 1.0 removes io.pedestal.http, used by the pedestal and pedestal2 namespaces
+  ;; and their tests; this runs the tests of the connector-based namespaces (pedestal3,
+  ;; subscriptions2) against Pedestal 1.0.
+  :pedestal-1.0
+  {:override-deps {io.pedestal/pedestal.service {:mvn/version "1.0.0-rc-2"}
+                   io.pedestal/pedestal.jetty   {:mvn/version "1.0.0-rc-2"}}
+   :exec-args     {:nses [com.walmartlabs.lacinia.parse-test
+                          com.walmartlabs.lacinia.pedestal3-test
+                          com.walmartlabs.lacinia.pedestal.graphql-ws-test]}}
+
   ;; clj -T:build <command>
   :build {:deps       {io.github.hlship/build-tools {:git/tag "0.12.1" :git/sha "05f3aeb"}
                        org.clj-commons/pretty       {:mvn/version "3.8.0"}

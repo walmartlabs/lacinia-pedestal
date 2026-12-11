@@ -34,3 +34,6 @@ jobs:
 
       - name: Execute tests
         run: clojure -X:dev:test
+
+      - name: Execute tests on Pedestal 1.0
+        run: clojure -X:dev:test:pedestal-1.0
