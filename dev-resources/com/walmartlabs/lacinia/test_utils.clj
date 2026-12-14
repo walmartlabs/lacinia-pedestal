@@ -2,9 +2,7 @@
   (:require
     [clojure.test :refer [is]]
     [clj-http.client :as client]
-    [io.pedestal.http :as http]
     [io.pedestal.interceptor :refer [interceptor]]
-    [com.walmartlabs.lacinia.pedestal :as lp]
     [clojure.core.async :refer [timeout alt!! chan put!]]
     [clojure.java.io :as io]
     [clojure.edn :as edn]
@@ -62,32 +60,6 @@
                                               (throw (IllegalStateException. "resolver exception")))})
       (util/attach-streamers {:stream-ping stream-ping})
       schema/compile))
-
-(defn make-service
-  "The special option :indirect-schema wraps the schema in a function; this exercises some
-  logic that allows a compiled schema to actually be a function that returns the compiled schema."
-  [options options-builder]
-  (let [schema (-> (compile-schema)
-                   (cond-> (:indirect-schema options) constantly))
-        options' (merge options
-                        (options-builder schema))]
-    (lp/service-map schema options')))
-
-(defn test-server-fixture
-  "Starts up the test server as a fixture."
-  ([options]
-   (test-server-fixture options (constantly {})))
-  ([options options-builder]
-   (fn [f]
-     (reset! *ping-subscribes 0)
-     (reset! *ping-cleanups 0)
-     (let [service (-> (make-service options options-builder)
-                       http/create-server
-                       http/start)]
-       (try
-         (f)
-         (finally
-           (http/stop service)))))))
 
 (defn send-request
   "Sends a GraphQL request to the server and returns the response."

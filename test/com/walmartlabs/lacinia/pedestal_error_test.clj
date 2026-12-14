@@ -16,8 +16,8 @@
   (:require
    [clojure.test :refer [deftest is use-fixtures]]
    [com.walmartlabs.lacinia.pedestal :refer [default-interceptors inject] :as lp]
+   [com.walmartlabs.lacinia.legacy-test-utils :refer [test-server-fixture]]
    [com.walmartlabs.lacinia.test-utils :refer [error-proof-interceptor
-                                               test-server-fixture
                                                send-request]]
    [clojure.spec.test.alpha :as stest]))
 

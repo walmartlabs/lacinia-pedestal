@@ -16,8 +16,9 @@
   (:require
     [clojure.test :refer [deftest is use-fixtures]]
     [com.walmartlabs.lacinia :as lacinia]
+    [com.walmartlabs.lacinia.legacy-test-utils :refer [test-server-fixture]]
     [com.walmartlabs.lacinia.test-utils :as tu
-     :refer [test-server-fixture *ping-subscribes *ping-cleanups *ping-context *echo-context
+     :refer [*ping-subscribes *ping-cleanups *ping-context *echo-context
              *session* subscriptions-fixture
              send-data send-init <message!! expect-message
              *subscriber-id]]

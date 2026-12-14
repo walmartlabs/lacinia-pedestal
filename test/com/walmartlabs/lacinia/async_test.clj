@@ -18,8 +18,8 @@
     [clojure.core.async :refer [go]]
     [com.walmartlabs.test-reporting :refer [reporting]]
     [com.walmartlabs.lacinia.async :as async]
-    [com.walmartlabs.lacinia.test-utils :refer [test-server-fixture
-                                                send-request]]
+    [com.walmartlabs.lacinia.legacy-test-utils :refer [test-server-fixture]]
+    [com.walmartlabs.lacinia.test-utils :refer [send-request]]
     [com.walmartlabs.lacinia.resolve :as resolve]))
 
 ;; TODO: Some way to verify that processing is actually async.
