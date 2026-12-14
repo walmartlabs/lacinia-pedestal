@@ -40,8 +40,8 @@
   ;; and their tests; this runs the tests of the connector-based namespaces (pedestal3,
   ;; subscriptions2) against Pedestal 1.0.
   :pedestal-1.0
-  {:override-deps {io.pedestal/pedestal.service {:mvn/version "1.0.0-rc-2"}
-                   io.pedestal/pedestal.jetty   {:mvn/version "1.0.0-rc-2"}}
+  {:override-deps {io.pedestal/pedestal.service {:mvn/version "1.0.0"}
+                   io.pedestal/pedestal.jetty   {:mvn/version "1.0.0"}}
    :exec-args     {:nses [com.walmartlabs.lacinia.parse-test
                           com.walmartlabs.lacinia.pedestal3-test
                           com.walmartlabs.lacinia.pedestal.graphql-ws-test]}}
